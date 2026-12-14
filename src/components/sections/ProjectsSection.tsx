@@ -79,6 +79,24 @@ export function ProjectsSection({
           description="Explore production-oriented full-stack platforms, ERP solutions, AI query pipelines, and database systems built from first principles."
         />
 
+        <div className="relative grid gap-4 sm:grid-cols-2 mb-10">
+          {[
+            { name: 'EnterpriseIQ', slug: 'enterpriseiq', detail: 'Ask questions about a sample PDF and check the cited pages.' },
+            { name: 'TradeLens', slug: 'tradelens', detail: 'Review trading patterns and see what recurring habits cost in rupees.' },
+          ].map(({ name, slug, detail }) => (
+            <a key={slug} href={`https://${slug}-rohannk18.streamlit.app`}
+              target="_blank" rel="noopener noreferrer"
+              className="rounded-2xl border border-indigo-400/30 bg-indigo-500/5 p-5 transition-colors hover:border-indigo-300 focus-visible:outline-indigo-300">
+              <span className="flex items-center gap-2 font-semibold text-white">
+                {name}
+                <span className="ml-auto text-sm text-indigo-300">Live demo</span>
+                <ExternalLink size={16} aria-hidden="true" />
+              </span>
+              <span className="mt-2 block text-sm text-zinc-300">{detail}</span>
+            </a>
+          ))}
+        </div>
+
         {/* Category Filters */}
         <div className="flex flex-wrap items-center gap-2 mb-12">
           {categories.map((cat) => (

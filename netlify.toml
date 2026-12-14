@@ -1,0 +1,6 @@
+[build]
+  command = "mkdir -p portfolio-dist && cp index.html portfolio-dist/index.html"
+  publish = "portfolio-dist"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
